@@ -1,0 +1,17 @@
+VERIFICACIÓN DE ENTREGA — 26/11/2026
+
+84 pruebas Python aprobadas: python -m unittest discover -q (10.704 s).
+Pruebas JavaScript aprobadas: test_charts.js, test_session_controls.js, test_signal_view.js, test_network.js.
+Incluyen prioridad temporal de salidas long/short, filtros y comisiones del informe, protección de celdas CSV, consulta Futures agrupada y eliminación de consultas de velas duplicadas dentro del minuto.
+
+Integración local autenticada: /api/trades?direction=short devolvió 122 ejecuciones; CSV del mismo filtro verificado con 122 filas de datos. No se enviaron órdenes reales.
+Chrome: se probó el filtro Short, resumen y enlace CSV. Se verificó el panel de evaluación con red original, frecuencia de entrenamiento y momentum, periodo y tamaño de prueba. Los cuatro modelos muestran mejora no demostrada.
+Ancho móvil emulado 390 px: se corrigió desbordamiento del gráfico. Vista general, operaciones e investigación: ancho de documento igual al ancho cliente (375 px, sin desbordamiento global). Tablas tienen desplazamiento interno. La herramienta produce capturas móviles reducidas, por lo que no sustituye prueba táctil en un teléfono físico. Tamaño normal restaurado.
+Tras reinicio: las cuatro fuentes respondieron; ninguna espera rate limit en la instantánea. Esto no garantiza disponibilidad futura.
+
+Paquete: copia independiente, SQLite online backup, historial/modelos conservados, controles pausados solo en la copia. Sin contraseña personal en app.py de la copia, clave temporal generada al arrancar. Ver manifiesto y comprobación de restauración junto al ZIP.
+El backtest corregido se carga en el servidor reiniciado. Informes históricos anteriores conservados como tales. No se afirmó rentabilidad ni superioridad estadística.
+
+Diagnóstico económico: separación de bruto, costes y neto, muestras incompletas y cierres rápidos verificados. Revisión visual final del rediseño pendiente por bloqueo de la herramienta de navegador.
+
+Entrega v1.0.0: cotizaciones públicas BTC Spot/Futures consultadas correctamente el 26/11/2026. Evidencia de 402 ejecuciones y 201 cierres exportada. Contraseña personal fuera del código y excluida de Git. Presentación de nueve diapositivas renderizada y revisada.

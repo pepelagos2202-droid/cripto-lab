@@ -1,0 +1,15 @@
+LAGOS QUANT LAB — GUION EJECUTIVO
+José Lagos / Bases de datos / Profesor Rubén Miguel Rodríguez Rangél
+26/11/2026 — Versión 1.0.0
+
+1. Objetivo: evaluar decisiones de trading usando datos reales de MEXC. La ejecución y el capital son simulados.
+2. Alcance: BTC/ETH, Spot y Futures, reglas y redes neuronales, consulta privada opcional de lectura.
+3. Datos: mostrar recepción y origen de velas/cotizaciones. Estado de conexión y espera ante límites. Evidencia pública en evidence/mexc-public-check.json.
+4. Arquitectura: Python estándar, HTTP local, HTML/CSS/JS, SQLite WAL. Flujo desde MEXC a eventos y contabilidad. Describir tablas con BASE_DATOS_RESUMEN.txt.
+5. Modelo: seis variables de entrada, dos capas ocultas de 16 y 8 neuronas y salida sigmoide. Prueba reservada, activación explícita y calibración opcional. No afirmar aprendizaje continuo.
+6. Resultados: instantánea de 402 ejecuciones y 201 cierres. Neto −17.671571 USDT. 20 positivos y 181 negativos. CSV completo para revisar long/short y apertura/cierre.
+7. Costes: bruto −5.280529 USDT y comisiones 12.391043 USDT. 90 cierres de hasta dos minutos. Mejorar señales y probar salidas menos sensibles; rentabilidad no demostrada.
+8. Entrega: Git v1.0.0, README completo, CHANGELOG, pruebas, ZIP pausado. 84 pruebas Python y cuatro suites JS aprobadas. Publicación GitHub pendiente.
+9. Demostración: Vista general, Operaciones, Investigación, Registro, Git. No forzar una señal durante la presentación. Si falta conexión, identificar la evidencia como histórica.
+
+Límites: REST sin streaming, ejecución simplificada, sin funding/liquidación exacta, sin evidencia de ventaja económica. Revisión visual final del último diseño pendiente.

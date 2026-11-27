@@ -1,0 +1,14 @@
+__pycache__/
+data/
+*.zip
+*.bundle
+.local-password
+.env
+.env.*
+*.log
+*.lock
+evidence/*
+!evidence/entrega-resultados.json
+!evidence/operaciones.csv
+verification-tests.txt
+!evidence/mexc-public-check.json

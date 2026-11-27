@@ -1,0 +1,50 @@
+CRIPTO LAB — GUÍA DE ENTREGA
+José Lagos · Bases de datos
+Profesor: Rubén Miguel Rodríguez Rangél
+Actualización: 26/11/2026
+
+QUÉ ES
+Simulador local de Spot y Futures BTC/ETH, con precios públicos de MEXC y decisiones de redes neuronales. Las compras, ventas y el capital son virtuales. No envía órdenes al demo ni a la cuenta real de MEXC. La consulta privada opcional es de solo lectura.
+
+INSTALACIÓN
+1. Instalar Python 3.11 o posterior. No requiere paquetes pip.
+2. Extraer TODO el ZIP en una carpeta nueva, no sobre otro experimento.
+3. Abrir start.bat. También funciona: python app.py --open
+4. Visitar http://127.0.0.1:8765 y usar la clave que muestra la consola.
+La copia para entregar genera una clave temporal al arrancar; no contiene la contraseña personal del propietario ni claves API de MEXC.
+Si el puerto está ocupado: python app.py --port 8766 --open
+No ejecutar dos procesos sobre la misma base. Mantener la consola abierta.
+
+DEMOSTRACIÓN EN CINCO MINUTOS
+0:00 — Vista general: señalar capital virtual, precios con hora de recepción, fuentes y controles. Si MEXC limita consultas, mostrar el estado de espera; no prometer ejecución inmediata.
+1:00 — Operaciones simuladas: consultar todo el historial, filtrar Futures BTC + short y mostrar una apertura y su cierre. Descargar CSV y explicar que el neto ya incluye costes.
+2:00 — Investigación: mostrar los cuatro modelos, arquitectura 6→16→8→1, prueba reservada y comparación contra frecuencia histórica y momentum. Menor Brier es mejor. No confundir estar activo con haber demostrado mejora.
+3:00 — Red neuronal: mostrar entradas y activaciones registradas, rotación y zoom. Es una inferencia real guardada, no una animación de aprendizaje continuo.
+4:00 — Registro y datos: mostrar eventos y motivos; explicar SQLite y recuperación. Descargar respaldo. Concluir con resultados y limitaciones.
+
+CONTROLES
+La copia entregable arranca con recopilación, entradas, gestión e inicio automático desactivados; conserva el historial y cualquier posición de la instantánea.
+Conectar y recopilar obtiene precios reales. Iniciar simulación habilita entradas y gestión; puede gestionar posiciones existentes. No garantiza nuevas operaciones si no hay señal o se alcanza un límite.
+Pausar entradas permite gestionar salidas. Detener gestión conserva posiciones. Cerrar registra una salida virtual con precio reciente. No se inventan operaciones durante desconexiones.
+
+INFORME Y CSV
+Filtros: desde/hasta (hora del navegador, final exclusivo), mercado, dirección y apertura/cierre. La tabla muestra hasta 500 ejecuciones filtradas recientes; resumen y CSV cubren todas las coincidencias guardadas. CSV incluye motivo y modelo cuando se registraron. Las fechas exportadas llevan UTC−06. Futures: cantidad en contratos; Spot: cantidad en moneda base.
+El neto de los cierres incluye costes de apertura y cierre. Las comisiones del filtro corresponden solo a ejecuciones incluidas; NO restarlas otra vez al neto. El porcentaje de cierres positivos no mide exactitud de la red.
+
+MODELOS
+Entrenar crea candidatos, no cambia la versión activa. Calibrar necesita datos posteriores separados y crea otra versión. No fuerza más operaciones ni garantiza mejora. La calibración tiene su propia evaluación posterior; no debe confundirse con la prueba de la red original.
+El panel presenta métricas ya registradas, sin usar datos de prueba para volver a entrenar. Los cuatro modelos activos de esta entrega no demuestran ventaja sobre las referencias. Esto es un resultado experimental válido, no una estrategia rentable certificada.
+
+CONEXIÓN
+Se comparte una respuesta Futures para BTC/ETH por ciclo. Velas cerradas completas se consultan una vez por minuto por par. Se respetan esperas progresivas y Retry-After; la interfaz indica espera aproximada. Sin cotización actual no se abre una operación. REST no es streaming y puede perder movimientos entre consultas.
+
+PRUEBAS Y RECUPERACIÓN
+python -m unittest discover -q
+Opcional con Node: node test_charts.js; node test_session_controls.js; node test_signal_view.js; node test_network.js
+Los tests crean bases temporales y no reinician el experimento.
+Descargar respaldo usa una instantánea consistente de SQLite. Para restaurar, extraer en otra carpeta y conservar data/lab.sqlite, data/models y data/research. No copiar solo lab.sqlite mientras se ejecuta: puede haber cambios en WAL.
+
+LÍMITES PARA EXPLICAR AL PROFESOR
+Simulación local, sin órdenes reales, sin funding/liquidación exacta, sin libro de órdenes completo ni ejecuciones parciales. Historial limitado y etiquetas solapadas; no hay prueba estadística de rentabilidad. El resultado acumulado observado es negativo. Los informes históricos previos a la corrección de prioridad temporal del backtest no se reescribieron: generar nuevas evaluaciones para comparar resultados económicos actuales.
+
+Referencia técnica de consulta agrupada: https://github.com/mexcdevelop/mexc-api-demo/blob/main/python/futures/api/src/market_api.py (get_all_tickers).

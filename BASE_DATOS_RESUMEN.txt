@@ -1,0 +1,16 @@
+BASE DE DATOS — RESUMEN BREVE
+SQLite, transacciones y modo WAL.
+kv: configuración y estado persistente (clave primaria k).
+candles: velas OHLCV, clave compuesta mercado/base/tiempo; evita duplicados.
+quotes: cotizaciones recibidas con tiempo de recepción.
+events: registro cronológico de predicciones, decisiones, órdenes virtuales, ejecuciones y errores.
+models: versiones de red y evaluación; ID único.
+jobs: investigaciones y estado de finalización.
+Los eventos guardan JSON con el identificador de modelo/posición. Es una relación lógica, no una clave foránea declarada. No se afirma una normalización que no existe.
+
+Consultas de ejemplo (solo lectura):
+SELECT kind, count(*) FROM events GROUP BY kind;
+SELECT m,b,count(*) FROM candles GROUP BY m,b;
+SELECT id, t, json_extract(payload,'$.reason') AS motivo FROM events WHERE kind='fill' ORDER BY id DESC LIMIT 20;
+SELECT id,m,b FROM models;
+PRAGMA quick_check;

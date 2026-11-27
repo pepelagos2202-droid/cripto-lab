@@ -1,0 +1,9 @@
+ACTUALIZACIÓN 25/11/2026 — CENTRO DE OPERACIONES
+
+Dashboard: nueva jerarquía visual, navegación numerada, precios bid por mercado con fecha de recepción, resumen long/short basado en la muestra de ejecuciones, exposición frente al límite y estado explícito ante bloqueo de datos o rate limit. No cambia la estrategia, los modelos ni la configuración.
+
+Backtest: las salidas por tiempo o señal conocidas en la apertura se evalúan antes del recorrido intravela. Se conserva la prioridad de gaps en apertura y stop conservador cuando ambos niveles se tocan. Regresión para long y short, tanto tiempo como señal, en test_exit_timing.py. Los informes históricos anteriores no se recalculan ni se cambian retroactivamente. El servidor en ejecución cargará este cambio Python cuando se reinicie; el dashboard ya está actualizado en Chrome.
+
+Verificación: 79 pruebas existentes Python pasaron más una nueva prueba con cuatro subcasos. Pruebas JS de gráficos, controles, señales y red pasaron. Vista escritorio comprobada visualmente. La emulación móvil de la herramienta devolvió una captura escalada anómala, por lo que no se certifica aún una revisión móvil completa. Se restauró el tamaño normal del navegador.
+
+El pendiente temporal del backtest documentado en AUDITORIA_2026-11-25.txt queda corregido en código y probado; siguen pendientes la evaluación predictiva y la validación móvil completa. Los límites públicos de MEXC siguen siendo externos: la interfaz informa de ellos y no pretende eliminarlos.

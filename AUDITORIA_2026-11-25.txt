@@ -1,0 +1,32 @@
+REVISIÓN DEL PROTOTIPO — 25/11/2026
+
+Dictamen: simulador académico funcional, con pendientes para una entrega final sin reservas. No equivale a ejecutar órdenes en el demo ni en la cuenta real de MEXC. El escrito inicial solicita simulación local con datos reales; ese es el alcance implementado. La aceptación del profesor depende de que ese sea también su alcance de evaluación.
+
+OPERACIONES Y PRESENTACIÓN
+En la consulta de hoy se contaron 14 aperturas short y 21 aperturas long. Son cifras de una instantánea, no contadores finales del día. La captura enviada tenía una interfaz antigua: llamaba COMPRA/LONG a compras de cierre short, y VENTA/CIERRE a ventas de apertura short. Se recargó Chrome y se verificaron las etiquetas actuales.
+Ejemplo: futures:BTC, 20:49:14 abrir short a 61009.30; 20:50:07 cerrar short a 60998.50; neto -0.0803 después de costes. No se modificó ese historial.
+Los cuatro mercados tienen política neural y arquitectura 6-16-8-1 (dos capas ocultas). Spot abre long; Futures permite long y short. No se fuerza alternancia ni una cuota de operaciones de cada dirección.
+
+EVIDENCIA TÉCNICA
+79 pruebas Python pasaron. Pasaron las pruebas JavaScript de señales, gráficos, controles de sesión y visualización neuronal.
+SQLite quick_check devolvió ok. Se recalcularon 167 cierres con dirección, unidades y comisiones: sin discrepancias. Diferencia contable agregada del orden de 3.4e-13 USDT (redondeo numérico).
+Resultado realizado observado: -10.8064 USDT. No implica rentabilidad. La gráfica representa cierres incluidos en las últimas 500 ejecuciones, no todo el patrimonio.
+Escritorio: se verificó el dashboard en Chrome y los controles redundantes deshabilitados. Móvil: pendiente de verificación visual.
+
+REQUISITOS ESCRITOS Y LÍMITES
+Implementados: datos MEXC, ejecución local virtual, capital dividido, controles independientes, límites y tamaño de contratos, persistencia SQLite, historial, modelos versionados, particiones temporales, reservas de evaluación, activaciones de la red, autenticación local y respaldo recuperable.
+La cuenta privada es opcional y solo de lectura. No incluye órdenes condicionales, TP/SL, trailing ni historial completo de cuenta.
+El terminal tiene velas y marcadores de ejecuciones; no es una réplica exacta de MEXC con todas sus herramientas y libro de órdenes.
+La consulta pública usa REST, no streaming WebSocket. Se observaron límites intermitentes de Futures. El bloqueo de nuevas entradas ante errores es intencional; al recuperar datos las fuentes volvieron a Disponible.
+Configuración actual del usuario: presupuesto 100 USDT y exposición máxima 100 USDT, aunque el presupuesto predeterminado original es 10. Esto limita entradas simultáneas. Se preservó su configuración.
+
+PENDIENTES ANTES DE AFIRMAR CALIDAD PREDICTIVA
+Los cuatro modelos activos no tienen calibrador aplicado. Existe el procedimiento de calibración, pero crear un candidato no lo activa ni garantiza mejora.
+Los cuatro modelos activos obtuvieron Brier de prueba peor que la referencia constante: BTC spot .28525 frente a .25187; ETH spot .25809 frente a .25005; BTC futures .26154 frente a .25023; ETH futures .25418 frente a .25002. Menor Brier es mejor. No presentar estos modelos como superiores.
+El backtest necesita corregir y probar el orden temporal de salidas: research.py consulta stop/objetivo intravela antes de una salida por señal o tiempo ya conocida en la apertura. Esto puede alterar los resultados históricos. No afecta la comprobación aritmética de las operaciones locales en vivo, pero impide afirmar que toda la validación histórica esté cerrada.
+Futuros simplifica margen y no modela funding ni liquidación exacta. Hay poco histórico y no hay validación extensa entre regímenes.
+
+ENTREGA
+README corregido y documentos históricos señalados. No se borraron datos, cambiaron umbrales, activaron modelos ni forzaron operaciones en esta auditoría.
+Antes de enviar: corregir la prioridad temporal del backtest con regresión, validar móvil, actualizar el respaldo desde Descargar respaldo y revisar la contraseña local fija incluida en el código. Las claves privadas MEXC están en memoria y no forman parte del respaldo.
+Presentarlo como prototipo de simulación con resultados experimentales y limitaciones documentadas. No afirmar que cumple una ejecución en MEXC demo ni que demuestra ganancias.
