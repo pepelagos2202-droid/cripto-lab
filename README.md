@@ -12,7 +12,6 @@ Sistema local que obtiene datos reales de **MEXC**, guarda su procedencia en SQL
 
 ## Índice
 
-- [Requisitos de la entrega](#requisitos-de-la-entrega)
 - [Abrir](#abrir)
 - [Primer uso](#primer-uso)
 - [Investigación y modelos](#investigación-y-modelos)
@@ -22,18 +21,6 @@ Sistema local que obtiene datos reales de **MEXC**, guarda su procedencia en SQL
 - [Versiones y avances](#versiones-y-avances)
 - [Git y entrega](#git-y-entrega)
 - [Limitaciones y pendientes](#limitaciones-y-pendientes)
-
-## Requisitos de la entrega
-
-| Requisito | Implementación y evidencia | Cómo demostrarlo |
-|---|---|---|
-| Presentación ejecutiva | Presentación Lagos Quant Lab y guion `PRESENTACION_EJECUTIVA.txt` | Exponer objetivo, arquitectura, resultados y límites |
-| Git con el código | Repositorio Git local, etiqueta v1.0.0 y bundle transportable | `git log --oneline`, `git show v1.0.0:README.md` |
-| README completo y avances | Este documento y `CHANGELOG.md` | Mostrar instalación, versiones, pruebas y pendientes |
-| Datos reales de MEXC | `market.py`, cotizaciones/velas con recepción y origen | Vista general: precio, fecha de recepción, estado de fuente |
-| Operaciones y PnL | `engine.py`, `reporting.py`, historial CSV | Operaciones simuladas: long/short, aperturas/cierres y neto |
-
-Repositorio público: https://github.com/pepelagos2202-droid/cripto-lab. La muestra de operaciones puede incluir pérdidas: el requisito exige presentar PnL, no ocultar resultados negativos.
 
 ## Abrir
 
