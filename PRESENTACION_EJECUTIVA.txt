@@ -1,15 +1,15 @@
 LAGOS QUANT LAB — GUION EJECUTIVO
 José Lagos / Bases de datos / Profesor Rubén Miguel Rodríguez Rangél
-26/11/2026 — Versión 1.0.0
+28/11/2026 — Versión 1.2.0
 
-1. Objetivo: evaluar decisiones de trading usando datos reales de MEXC. La ejecución y el capital son simulados.
-2. Alcance: BTC/ETH, Spot y Futures, reglas y redes neuronales, consulta privada opcional de lectura.
-3. Datos: mostrar recepción y origen de velas/cotizaciones. Estado de conexión y espera ante límites. Evidencia pública en evidence/mexc-public-check.json.
-4. Arquitectura: Python estándar, HTTP local, HTML/CSS/JS, SQLite WAL. Flujo desde MEXC a eventos y contabilidad. Describir tablas con BASE_DATOS_RESUMEN.txt.
-5. Modelo: seis variables de entrada, dos capas ocultas de 16 y 8 neuronas y salida sigmoide. Prueba reservada, activación explícita y calibración opcional. No afirmar aprendizaje continuo.
-6. Resultados: instantánea de 402 ejecuciones y 201 cierres. Neto −17.671571 USDT. 20 positivos y 181 negativos. CSV completo para revisar long/short y apertura/cierre.
-7. Costes: bruto −5.280529 USDT y comisiones 12.391043 USDT. 90 cierres de hasta dos minutos. Mejorar señales y probar salidas menos sensibles; rentabilidad no demostrada.
-8. Entrega: Git v1.0.0, README completo, CHANGELOG, pruebas, ZIP pausado. 84 pruebas Python y cuatro suites JS aprobadas. Publicación GitHub pendiente.
-9. Demostración: Vista general, Operaciones, Investigación, Registro, Git. No forzar una señal durante la presentación. Si falta conexión, identificar la evidencia como histórica.
+1. Propósito: mostrar el recorrido desde datos reales de MEXC hasta decisiones y operaciones con capital virtual.
+2. Vista general: patrimonio, resultado realizado, exposición, saldo libre y controles independientes de recopilación, entradas y gestión.
+3. Datos: velas cerradas de un minuto, cotizaciones y especificaciones de BTC/ETH Spot y Futures. Se calculan seis indicadores a partir de una ventana de 21 velas.
+4. Red neuronal: arquitectura 6–16–8–1, entradas estandarizadas, capas ocultas tanh y salida sigmoide. Clasificación binaria: cierre mayor o no dentro de cinco minutos. La salida es una puntuación; la estrategia decide después.
+5. Estrategia: compara la salida con umbrales long/short, comprueba datos y límites, determina tamaño y registra ejecuciones virtuales. La gestión aplica condiciones de salida.
+6. Operaciones y PnL: distinguir apertura/cierre y dirección, precio, cantidad y comisiones. El resultado realizado descuenta costes; el flotante corresponde a posiciones abiertas. Mostrar filtros y exportación CSV.
+7. Investigación: descargar histórico, entrenar, evaluar con separación temporal, calibrar opcionalmente y activar una versión explícitamente. El backtest evalúa la política sobre un periodo histórico.
+8. SQLite: conserva velas, cotizaciones, decisiones, ejecuciones, modelos y trabajos. Las transacciones y el respaldo consistente permiten recuperar el experimento. Cuenta real es una consulta independiente de solo lectura.
+9. Demostración: mostrar un dato reciente, una decisión, una ejecución, el PnL y la red. Abrir ayuda con clic derecho o ?. Modo explicación permite explorar controles sin ejecutarlos. El asistente educativo responde preguntas documentadas del proyecto.
 
-Límites: REST sin streaming, ejecución simplificada, sin funding/liquidación exacta, sin evidencia de ventaja económica. Revisión visual final del último diseño pendiente.
+Alcance: datos reales y capital simulado; los resultados se evalúan sin garantizar ganancias. El historial mantiene sus valores originales.

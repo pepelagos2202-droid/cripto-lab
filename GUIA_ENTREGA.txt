@@ -1,7 +1,7 @@
 CRIPTO LAB — GUÍA DE ENTREGA
 José Lagos · Bases de datos
 Profesor: Rubén Miguel Rodríguez Rangél
-Actualización: 26/11/2026
+Actualización: 28/11/2026 · Versión 1.2.0
 
 QUÉ ES
 Simulador local de Spot y Futures BTC/ETH, con precios públicos de MEXC y decisiones de redes neuronales. Las compras, ventas y el capital son virtuales. No envía órdenes al demo ni a la cuenta real de MEXC. La consulta privada opcional es de solo lectura.
@@ -48,3 +48,6 @@ LÍMITES PARA EXPLICAR AL PROFESOR
 Simulación local, sin órdenes reales, sin funding/liquidación exacta, sin libro de órdenes completo ni ejecuciones parciales. Historial limitado y etiquetas solapadas; no hay prueba estadística de rentabilidad. El resultado acumulado observado es negativo. Los informes históricos previos a la corrección de prioridad temporal del backtest no se reescribieron: generar nuevas evaluaciones para comparar resultados económicos actuales.
 
 Referencia técnica de consulta agrupada: https://github.com/mexcdevelop/mexc-api-demo/blob/main/python/futures/api/src/market_api.py (get_all_tickers).
+
+AYUDA PARA EXPONER
+En la cabecera activa Modo explicación y toca un componente para conocer su función. También puedes usar clic derecho o los botones ?. En este modo los botones y formularios muestran ayuda sin ejecutar sus acciones. Desactívalo para volver a operar.

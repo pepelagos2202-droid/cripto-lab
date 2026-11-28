@@ -6,6 +6,7 @@ from pathlib import Path
 from engine import Engine,ROOT
 from private_readonly import AccountReader
 import reporting
+import assistant_local
 
 def exclusive_lock(path):
     path=Path(str(path)+'.lock');path.parent.mkdir(parents=True,exist_ok=True);handle=open(path,'a+b')
@@ -42,8 +43,8 @@ def make_server(engine,port=8765,password=None):
         def do_GET(self):
             if not self.host_ok():return self.send(403,{'error':'Host no permitido'})
             path=urllib.parse.urlsplit(self.path).path
-            if path in ('/','/app.js','/signal-view.js','/style.css'):
-                file=ROOT/'static'/({'/':'index.html'}.get(path,path[1:]));mime={'/':'text/html','/app.js':'text/javascript','/signal-view.js':'text/javascript','/style.css':'text/css'}[path]
+            if path in ('/','/app.js','/signal-view.js','/chat.js','/help.js','/style.css'):
+                file=ROOT/'static'/({'/':'index.html'}.get(path,path[1:]));mime={'/':'text/html','/app.js':'text/javascript','/signal-view.js':'text/javascript','/chat.js':'text/javascript','/help.js':'text/javascript','/style.css':'text/css'}[path]
                 return self.send(200,file.read_bytes(),mime)
             session=self.session()
             if not session:return self.send(401,{'error':'Inicie sesión con la clave del lanzador'})
@@ -66,7 +67,7 @@ def make_server(engine,port=8765,password=None):
                 with zipfile.ZipFile(buf,'w',zipfile.ZIP_DEFLATED) as z:
                     z.write(target,'data/lab.sqlite')
                     for p in ROOT.rglob('*'):
-                        if p.is_file() and 'data' not in p.relative_to(ROOT).parts and '__pycache__' not in p.parts and p.suffix not in ('.zip','.lock'):z.write(p,p.relative_to(ROOT))
+                        if p.is_file() and not any(part.startswith('.') for part in p.relative_to(ROOT).parts) and 'data' not in p.relative_to(ROOT).parts and '__pycache__' not in p.parts and p.suffix not in ('.zip','.lock'):z.write(p,p.relative_to(ROOT))
                     for name in ('models','research'):
                         for p in (engine.path.parent/name).rglob('*'):
                             if p.is_file():z.write(p,'data/'+name+'/'+str(p.relative_to(engine.path.parent/name)))
@@ -93,6 +94,7 @@ def make_server(engine,port=8765,password=None):
                 if not secrets.compare_digest(self.headers.get('X-CSRF',''),session['csrf']):return self.send(403,{'error':'Token CSRF inválido'})
                 if self.path=='/api/real-connect':result=session['reader'].configure(data)
                 elif self.path=='/api/real-disconnect':result=session['reader'].disconnect()
+                elif self.path=='/api/chat':result=assistant_local.answer(data.get('question'),engine,data.get('market','spot:BTC'))
                 elif self.path=='/api/command':result=engine.command(data['action'],data.get('data'))
                 elif self.path=='/api/job':result=engine.launch_job(data['kind'],data['market'],data['base'],data.get('architecture','classic'))
                 else:return self.send(404,{'error':'No encontrado'})

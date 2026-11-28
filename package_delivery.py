@@ -1,6 +1,7 @@
 """Create a shareable, paused copy. Never edits the running experiment."""
 from pathlib import Path
 import sqlite3,tempfile,json,zipfile,re,hashlib
+from datetime import datetime,timezone,timedelta
 
 ROOT=Path(__file__).resolve().parent
 
@@ -32,7 +33,7 @@ def build(destination):
                 if p.exists():z.write(p,'evidence/'+name)
             z.write(snapshot,'data/lab.sqlite')
             z.writestr('LEEME.txt','Empieza con GUIA_ENTREGA.txt. Esta copia conserva el historial y arranca pausada. La clave temporal aparece en la consola. No contiene credenciales privadas de MEXC.\n')
-            z.writestr('MANIFIESTO.json',json.dumps(dict(date='2026-11-26',paused_copy=True,counts=counts,active_models=state['active']),indent=2))
+            z.writestr('MANIFIESTO.json',json.dumps(dict(date=datetime.now(timezone(timedelta(hours=-6))).date().isoformat(),paused_copy=True,counts=counts,active_models=state['active']),indent=2))
         with zipfile.ZipFile(destination) as z:
             assert z.testzip() is None
             restored=Path(tmp)/'restored.sqlite';restored.write_bytes(z.read('data/lab.sqlite'))

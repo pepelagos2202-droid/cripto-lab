@@ -1,5 +1,20 @@
 # Historial de cambios
 
+## 1.2.0 — 28/11/2026
+- Ayuda contextual mediante clic derecho, botones ? y modo explicación.
+- Explicaciones de indicadores, controles, modelos, configuración y contabilidad.
+- Intercepción de clics, teclado y formularios durante el modo explicación.
+- Presentación ejecutiva enfocada en el funcionamiento de cada módulo.
+- Pruebas de resolución contextual y prevención de acciones accidentales.
+
+## 1.1.0 — 27/11/2026
+- Asistente educativo local con preguntas libres acotadas a temas documentados.
+- Estado/modelo y PnL consultados por mercado, fuente y hora en cada respuesta.
+- Interfaz de conversación, preguntas sugeridas y limpieza de historial temporal.
+- Endpoint autenticado y pruebas de sesión, CSRF, datos actuales y ausencia de mutaciones.
+- Respaldo HTTP excluye archivos ocultos, contraseña local y metadatos Git.
+
+
 ## 1.0.0 — 26/11/2026
 Primera versión registrada en Git. Consolida el desarrollo previo, sin fabricar commits retrospectivos.
 

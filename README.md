@@ -1,6 +1,6 @@
 # Cripto Lab / Lagos Quant Lab
 
-**Versión 1.0.0 · Entrega académica · 26 de noviembre de 2026**
+**Versión 1.2.0 · Entrega académica · 28 de noviembre de 2026**
 
 Autor: **José Lagos**  
 Materia: **Bases de datos**  
@@ -33,7 +33,7 @@ Sistema local que obtiene datos reales de **MEXC**, guarda su procedencia en SQL
 | Datos reales de MEXC | `market.py`, cotizaciones/velas con recepción y origen | Vista general: precio, fecha de recepción, estado de fuente |
 | Operaciones y PnL | `engine.py`, `reporting.py`, historial CSV | Operaciones simuladas: long/short, aperturas/cierres y neto |
 
-Repositorio público: https://github.com/pepelagos2202-droid/cripto-lab . La muestra de operaciones puede incluir pérdidas: el requisito exige presentar PnL, no ocultar resultados negativos.
+Repositorio público: https://github.com/pepelagos2202-droid/cripto-lab. La muestra de operaciones puede incluir pérdidas: el requisito exige presentar PnL, no ocultar resultados negativos.
 
 ## Abrir
 
@@ -217,7 +217,7 @@ python app.py --open
 
 Un clon de código arranca sin historial del autor. Para mostrar operaciones guardadas usa el ZIP de entrega, que contiene una instantánea consistente de datos y modelos y arranca pausado. El CSV de evidencia permite revisar las operaciones sin ejecutar el sistema.
 
-El código está publicado en GitHub: https://github.com/pepelagos2202-droid/cripto-lab . Para obtenerlo: `git clone https://github.com/pepelagos2202-droid/cripto-lab.git`. No incluir `.local-password`, `.env`, claves API ni la carpeta `data`.
+Código publicado en https://github.com/pepelagos2202-droid/cripto-lab, rama `main`, con los cambios de la versión 1.2.0. No incluir `.local-password`, `.env`, claves API ni la carpeta `data`.
 
 ## Limitaciones y pendientes
 
@@ -225,4 +225,18 @@ La aplicación funcional no implica estrategia rentable. Los modelos activos no 
 
 Siguientes experimentos: medir la sensibilidad de salidas a cambios de señal y evaluar umbrales separados en validación. Cualquier selección debe comprobarse después en datos nuevos, con costes y sin reutilizar la prueba para ajustar parámetros. No se ha activado ese cambio de estrategia.
 
-Antes de exponer: comprobar Internet, recepción reciente de MEXC, estado de controles, acceso al ZIP y apertura de la presentación. Si MEXC limita consultas, mostrar el estado y la evidencia histórica, identificándola como tal. La revisión visual final de la última identidad permanece pendiente.
+Antes de exponer: comprobar Internet, recepción reciente de MEXC, estado de controles, acceso al ZIP y apertura de la presentación. Si MEXC limita consultas, mostrar el estado y la evidencia histórica, identificándola como tal. La revisión visual final de la última identidad permanece pendiente. El código está disponible en el repositorio público.
+
+## Asistente del proyecto — 1.1.0 (27/11/2026)
+
+Abre **Asistente del proyecto** en el menú lateral, selecciona mercado y escribe una pregunta o pulsa un ejemplo. Explica las seis entradas, arquitecturas, calibración, long/short, datos MEXC y SQLite. Consulta el estado y modelo seleccionados, motivos registrados y PnL del historial completo para ese mercado. Cada respuesta incluye fuente y hora; no se actualiza automáticamente después de contestar.
+
+Es un asistente educativo local basado en temas y respuestas verificadas, **no un LLM ni un chat de propósito general**. No necesita otra API, no transmite las preguntas a terceros, no ejecuta operaciones y no modifica modelos ni umbrales. Rechaza preguntas vacías o de más de 1000 caracteres, y declara cuándo no puede responder. No mantiene memoria semántica entre preguntas: incluye el tema en cada consulta. La conversación se conserva solo en memoria de la pestaña, con hasta 40 mensajes visibles; se borra al limpiar o recargar. No introducir secretos.
+
+Endpoint `POST /api/chat`, protegido por sesión y CSRF. Implementación: `assistant_local.py`, `static/chat.js`. Pruebas: `python -m unittest test_assistant_local -q`.
+
+## Ayuda contextual (1.2.0)
+
+Clic derecho sobre un componente o el botón **?** abre su explicación: qué es, cómo funciona y cómo interpretarlo. **Modo explicación**, en la cabecera, convierte los clics en consultas de ayuda y bloquea acciones y formularios mientras está activo. Cerrar cierra la explicación; Escape cierra el diálogo y, fuera de él, desactiva el modo. Los campos conservan su menú nativo de edición al hacer clic derecho.
+
+Verificación: 88 pruebas Python y suites JavaScript de ayuda, asistente, gráficos, controles, señales y red aprobadas. La ayuda no realiza peticiones ni modifica el motor de simulación.

@@ -15,3 +15,5 @@ El backtest corregido se carga en el servidor reiniciado. Informes históricos a
 Diagnóstico económico: separación de bruto, costes y neto, muestras incompletas y cierres rápidos verificados. Revisión visual final del rediseño pendiente por bloqueo de la herramienta de navegador.
 
 Entrega v1.0.0: cotizaciones públicas BTC Spot/Futures consultadas correctamente el 26/11/2026. Evidencia de 402 ejecuciones y 201 cierres exportada. Contraseña personal fuera del código y excluida de Git. Presentación de nueve diapositivas renderizada y revisada.
+
+27/11/2026 — Asistente local v1.1.0: 88 pruebas Python aprobadas; suites JS existentes y test_chat.js aprobados. Verificado /api/chat autenticado en servidor activo para entradas, modelo, estado y PnL. Revisión visual del chat pendiente porque Chrome no respondió. No envía preguntas a servicios externos ni modifica operaciones.
